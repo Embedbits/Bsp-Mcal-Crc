@@ -140,13 +140,13 @@ void Ut_Crc_Get_ModuleVersion_ReturnsVersion( void )
 /**
  * \brief   Crc_Get_DefaultConfig() fills CRC-32 Ethernet configuration.
  *
- * \details Reads default configuration, then calls the function with NULL.
+ * \details Reads default configuration, then calls the function with CRC_NULL_PTR.
  *
  * \par Expected results
  * - CRC_REQUEST_OK, CRC-32 polynomial, initial value 0xFFFFFFFF, input reversed
  *   by byte, output reversed, 8-bit input data, DMA inactive (DMA2 stream 0),
  *   no callbacks.
- * - NULL pointer: CRC_REQUEST_ERROR.
+ * - CRC_NULL_PTR pointer: CRC_REQUEST_ERROR.
  */
 void Ut_Crc_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -169,7 +169,7 @@ void Ut_Crc_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_NULL( config.HalfTransferIsr );
     TEST_ASSERT_NULL( config.TransferErrorIsr );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_DefaultConfig( CRC_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
@@ -240,7 +240,7 @@ void Ut_Crc_Init_InitValue_WritesPreloadWord( void )
 /**
  * \brief   Crc_Init() rejects invalid configuration without any access.
  *
- * \details Calls Crc_Init() with NULL, invalid peripheral, polynomial / size not
+ * \details Calls Crc_Init() with CRC_NULL_PTR, invalid peripheral, polynomial / size not
  *          supported by HW, output data order not supported, invalid input data
  *          order / size / DMA state, DMA1 (no memory to memory), invalid DMA
  *          stream and priority. No RCC / DMA call is expected (strict mocks).
@@ -252,7 +252,7 @@ void Ut_Crc_Init_InvalidConfig_ReturnsErrorWithoutAccess( void )
 {
     crc_Config_t config;
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Init( NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Init( CRC_NULL_PTR ) );
 
     config          = Ut_Crc_Get_Config();
     config.PeriphId = CRC_PERIPH_CNT;
@@ -352,8 +352,8 @@ void Ut_Crc_Services_NotInitialized_ReturnError( void )
     crc_IndepData_t         indepData  = 0u;
     crc_TransferState_t     xferState  = CRC_TRANSFER_BUSY;
     crc_FunctionState_t     funcState  = CRC_FUNCTION_INACTIVE;
-    crc_CalcCompleteIsr_t * callback   = NULL;
-    crc_TransferErrorIsr_t *errCallback = NULL;
+    crc_CalcCompleteIsr_t * callback   = CRC_NULL_PTR;
+    crc_TransferErrorIsr_t *errCallback = CRC_NULL_PTR;
 
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_InputDataSize( UT_CRC_ID, CRC_INPUT_SIZE_16BITS ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InputDataSize( UT_CRC_ID, &inputSize ) );
@@ -462,7 +462,7 @@ void Ut_Crc_Deinit_DmaReleasedRccError_ReturnsError( void )
  * \par Expected results
  * - NORMAL: DR = 0x88776655 (last word, little endian assembly).
  * - REV_WORD: DR = 0xAA66EE11 (bit-reversed last word).
- * - NULL data: CRC_REQUEST_ERROR.
+ * - CRC_NULL_PTR data: CRC_REQUEST_ERROR.
  */
 void Ut_Crc_Set_Data_32BitItems_WritesWords( void )
 {
@@ -478,7 +478,7 @@ void Ut_Crc_Set_Data_32BitItems_WritesWords( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Set_Data( UT_CRC_ID, data, sizeof( data ) ) );
     TEST_ASSERT_EQUAL_HEX32( 0xAA66EE11u, CRC->DR );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_Data( UT_CRC_ID, NULL, 4u ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_Data( UT_CRC_ID, CRC_NULL_PTR, 4u ) );
 }
 
 
@@ -642,7 +642,7 @@ void Ut_Crc_Set_Data_InvalidFeed_ReturnsErrorWithoutWrite( void )
  *
  * \par Expected results
  * - NORMAL: 0x12345678, REV_WORD: 0x1E6A2C48.
- * - NULL pointer: CRC_REQUEST_ERROR.
+ * - CRC_NULL_PTR pointer: CRC_REQUEST_ERROR.
  */
 void Ut_Crc_Get_Data_OutputOrder( void )
 {
@@ -659,7 +659,7 @@ void Ut_Crc_Get_Data_OutputOrder( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_Data( UT_CRC_ID, &value ) );
     TEST_ASSERT_EQUAL_HEX32( 0x1E6A2C48u, value );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Data( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Data( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -670,7 +670,7 @@ void Ut_Crc_Get_Data_OutputOrder( void )
  *
  * \par Expected results
  * - CRC_REQUEST_OK, CR.RESET written, result is the last word (emulated DR).
- * - NULL data or result pointer: CRC_REQUEST_ERROR.
+ * - CRC_NULL_PTR data or result pointer: CRC_REQUEST_ERROR.
  */
 void Ut_Crc_Calc_Block_ResetsFeedsAndReads( void )
 {
@@ -687,8 +687,8 @@ void Ut_Crc_Calc_Block_ResetsFeedsAndReads( void )
     TEST_ASSERT_EQUAL_HEX32( CRC_CR_RESET, CRC->CR & CRC_CR_RESET );
     TEST_ASSERT_EQUAL_HEX32( 0xF00F5AA5u, value );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Calc_Block( UT_CRC_ID, NULL, sizeof( data ), &value ) );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Calc_Block( UT_CRC_ID, data, sizeof( data ), NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Calc_Block( UT_CRC_ID, CRC_NULL_PTR, sizeof( data ), &value ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Calc_Block( UT_CRC_ID, data, sizeof( data ), CRC_NULL_PTR ) );
 }
 
 /* ============================ CONFIGURATION =============================== */
@@ -701,7 +701,7 @@ void Ut_Crc_Calc_Block_ResetsFeedsAndReads( void )
  * \par Expected results
  * - CRC-32 polynomial with 32-bit size: OK.
  * - Other polynomial or size: error.
- * - Getter returns 0x04C11DB7 / 32 bits, NULL pointers: error.
+ * - Getter returns 0x04C11DB7 / 32 bits, CRC_NULL_PTR pointers: error.
  */
 void Ut_Crc_Set_Polynomial_OnlyCrc32Supported( void )
 {
@@ -722,8 +722,8 @@ void Ut_Crc_Set_Polynomial_OnlyCrc32Supported( void )
     TEST_ASSERT_EQUAL_HEX32( UT_CRC_POLY32, polynomial );
     TEST_ASSERT_EQUAL( CRC_DATA_SIZE_32BITS, polySize );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Polynomial( UT_CRC_ID, NULL, &polySize ) );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Polynomial( UT_CRC_ID, &polynomial, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Polynomial( UT_CRC_ID, CRC_NULL_PTR, &polySize ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_Polynomial( UT_CRC_ID, &polynomial, CRC_NULL_PTR ) );
 }
 
 
@@ -738,7 +738,7 @@ void Ut_Crc_Set_Polynomial_OnlyCrc32Supported( void )
  * - Set_InitValue does not write the data register, getter returns the value.
  * - Set_Reset writes pre-load word 0x7A3CB0E1.
  * - Initial value 0xFFFFFFFF: reset without pre-load word (marker kept).
- * - NULL pointer: error.
+ * - CRC_NULL_PTR pointer: error.
  */
 void Ut_Crc_Set_InitValue_AppliedByReset( void )
 {
@@ -765,7 +765,7 @@ void Ut_Crc_Set_InitValue_AppliedByReset( void )
     TEST_ASSERT_EQUAL_HEX32( CRC_CR_RESET, CRC->CR & CRC_CR_RESET );
     TEST_ASSERT_EQUAL_HEX32( UT_CRC_DR_MARKER, CRC->DR );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InitValue( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InitValue( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -776,7 +776,7 @@ void Ut_Crc_Set_InitValue_AppliedByReset( void )
  *
  * \par Expected results
  * - Getter returns the same option.
- * - Invalid option: error, option kept. NULL pointer: error.
+ * - Invalid option: error, option kept. CRC_NULL_PTR pointer: error.
  */
 void Ut_Crc_Set_InputDataOrder_AllOptions( void )
 {
@@ -796,7 +796,7 @@ void Ut_Crc_Set_InputDataOrder_AllOptions( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_InputDataOrder( UT_CRC_ID, CRC_DATA_ORDER_CNT ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_InputDataOrder( UT_CRC_ID, &order ) );
     TEST_ASSERT_EQUAL( CRC_DATA_ORDER_REV_WORD, order );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InputDataOrder( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InputDataOrder( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -829,7 +829,7 @@ void Ut_Crc_Set_OutputDataOrder_NormalAndReversedOnly( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_OutputDataOrder( UT_CRC_ID, CRC_DATA_ORDER_CNT ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_OutputDataOrder( UT_CRC_ID, &order ) );
     TEST_ASSERT_EQUAL( CRC_DATA_ORDER_NORMAL, order );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_OutputDataOrder( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_OutputDataOrder( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -840,7 +840,7 @@ void Ut_Crc_Set_OutputDataOrder_NormalAndReversedOnly( void )
  *
  * \par Expected results
  * - Getter returns the same size, invalid size: error, size kept.
- * - NULL pointer: error.
+ * - CRC_NULL_PTR pointer: error.
  */
 void Ut_Crc_Set_InputDataSize_ConfiguresAndReadsBack( void )
 {
@@ -859,7 +859,7 @@ void Ut_Crc_Set_InputDataSize_ConfiguresAndReadsBack( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_InputDataSize( UT_CRC_ID, CRC_INPUT_SIZE_CNT ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_InputDataSize( UT_CRC_ID, &inputSize ) );
     TEST_ASSERT_EQUAL( CRC_INPUT_SIZE_32BITS, inputSize );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InputDataSize( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_InputDataSize( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -870,7 +870,7 @@ void Ut_Crc_Set_InputDataSize_ConfiguresAndReadsBack( void )
  *
  * \par Expected results
  * - IDR = 0xA5, getter returns the same value.
- * - 0x1A5: error, register kept. NULL pointer: error.
+ * - 0x1A5: error, register kept. CRC_NULL_PTR pointer: error.
  */
 void Ut_Crc_Set_IndependentData_8BitsOnly( void )
 {
@@ -888,7 +888,7 @@ void Ut_Crc_Set_IndependentData_8BitsOnly( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_IndependentData( UT_CRC_ID, 0x1A5u ) );
     TEST_ASSERT_EQUAL_HEX8( 0xA5u, CRC->IDR );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_IndependentData( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_IndependentData( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 /* ========================== PERIPHERAL CONTROL ============================ */
@@ -1078,7 +1078,7 @@ void Ut_Crc_Set_TransferStart_ArmsStreamAndBlocksAccess( void )
 /**
  * \brief   Crc_Set_TransferStart() rejects invalid requests without DMA access.
  *
- * \details Starts with NULL data, zero count, count above DMA limit, count not
+ * \details Starts with CRC_NULL_PTR data, zero count, count above DMA limit, count not
  *          multiple of 4, misaligned data, 8-bit input items, input bit
  *          reversal and without DMA configured.
  *
@@ -1093,7 +1093,7 @@ void Ut_Crc_Set_TransferStart_InvalidRequest_ReturnsError( void )
 
     Ut_Crc_Init_Dma( &config );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_TransferStart( UT_CRC_ID, NULL, UT_CRC_XFER_CNT ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_TransferStart( UT_CRC_ID, CRC_NULL_PTR, UT_CRC_XFER_CNT ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_TransferStart( UT_CRC_ID, data, 0u ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_TransferStart( UT_CRC_ID, data, CRC_TRANSFER_DATA_CNT_MAX + 4u ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Set_TransferStart( UT_CRC_ID, data, 6u ) );
@@ -1253,7 +1253,7 @@ void Ut_Crc_DmaTransferCplt_EndsTransferAndCallsCallback( void )
     TEST_ASSERT_EQUAL_UINT32( 1u, utCrc_TransferCpltCnt );
 
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Set_TransferCpltActive( UT_CRC_ID ) );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferCpltState( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferCpltState( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -1274,7 +1274,7 @@ void Ut_Crc_DmaHalfTransfer_CallsActiveCallback( void )
     crc_Config_t            config    = Ut_Crc_Get_DmaConfig( CRC_DMA_CHANNEL_6 );
     crc_TransferState_t     xferState = CRC_TRANSFER_IDLE;
     crc_FunctionState_t     funcState = CRC_FUNCTION_ACTIVE;
-    crc_CalcCompleteIsr_t * callback  = NULL;
+    crc_CalcCompleteIsr_t * callback  = CRC_NULL_PTR;
 
     Ut_Crc_Init_Dma( &config );
 
@@ -1305,8 +1305,8 @@ void Ut_Crc_DmaHalfTransfer_CallsActiveCallback( void )
     utCrc_DmaConfig.HalfTransferCallback();
     TEST_ASSERT_EQUAL_UINT32( 1u, utCrc_HalfTransferCnt );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_HalfTransferIsr( UT_CRC_ID, NULL ) );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_HalfTransferState( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_HalfTransferIsr( UT_CRC_ID, CRC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_HalfTransferState( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -1371,14 +1371,14 @@ void Ut_Crc_DmaError_StopsTransferAndCallsErrorCallback( void )
  * - Getter returns the configured callback.
  * - Inactive callback: error state set, callback not called.
  * - Active callback: called once.
- * - NULL output pointers: error.
+ * - CRC_NULL_PTR output pointers: error.
  */
 void Ut_Crc_Set_TransferErrorIsr_CallbackGatedByState( void )
 {
     crc_Config_t             config    = Ut_Crc_Get_DmaConfig( CRC_DMA_CHANNEL_2 );
     crc_FunctionState_t      funcState = CRC_FUNCTION_ACTIVE;
     crc_TransferState_t      xferState = CRC_TRANSFER_IDLE;
-    crc_TransferErrorIsr_t * callback  = NULL;
+    crc_TransferErrorIsr_t * callback  = CRC_NULL_PTR;
 
     Ut_Crc_Init_Dma( &config );
 
@@ -1417,8 +1417,8 @@ void Ut_Crc_Set_TransferErrorIsr_CallbackGatedByState( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_TransferErrorState( UT_CRC_ID, &funcState ) );
     TEST_ASSERT_EQUAL( CRC_FUNCTION_INACTIVE, funcState );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferErrorState( UT_CRC_ID, NULL ) );
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferErrorIsr( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferErrorState( UT_CRC_ID, CRC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferErrorIsr( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 
@@ -1456,13 +1456,13 @@ void Ut_Crc_Set_TransferStop_DisablesStream( void )
  * \details Initializes without callback, sets it, reads it back, removes it.
  *
  * \par Expected results
- * - Getter returns configured callback, NULL after removal.
- * - NULL output pointer: error.
+ * - Getter returns configured callback, CRC_NULL_PTR after removal.
+ * - CRC_NULL_PTR output pointer: error.
  */
 void Ut_Crc_Set_TransferCpltIsr_ConfiguresAndReadsBack( void )
 {
     crc_Config_t            config   = Ut_Crc_Get_Config();
-    crc_CalcCompleteIsr_t * callback = NULL;
+    crc_CalcCompleteIsr_t * callback = CRC_NULL_PTR;
 
     Ut_Crc_Init( &config );
 
@@ -1470,11 +1470,11 @@ void Ut_Crc_Set_TransferCpltIsr_ConfiguresAndReadsBack( void )
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_TransferCpltIsr( UT_CRC_ID, &callback ) );
     TEST_ASSERT_EQUAL_PTR( Ut_Crc_TransferCpltCallback, callback );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Set_TransferCpltIsr( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Set_TransferCpltIsr( UT_CRC_ID, CRC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( CRC_REQUEST_OK, Crc_Get_TransferCpltIsr( UT_CRC_ID, &callback ) );
     TEST_ASSERT_NULL( callback );
 
-    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferCpltIsr( UT_CRC_ID, NULL ) );
+    TEST_ASSERT_EQUAL( CRC_REQUEST_ERROR, Crc_Get_TransferCpltIsr( UT_CRC_ID, CRC_NULL_PTR ) );
 }
 
 

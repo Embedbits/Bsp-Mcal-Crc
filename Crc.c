@@ -246,7 +246,7 @@ crc_ModuleVersion_t Crc_Get_ModuleVersion( void )
  *        output data order, DMA identifications); otherwise
  *        \ref CRC_REQUEST_ERROR is returned and nothing is changed.
  *
- * \param crcConfig [in]: Pointer to CRC configuration, see \ref crc_Config_t. Must not be NULL.
+ * \param crcConfig [in]: Pointer to CRC configuration, see \ref crc_Config_t. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -477,7 +477,7 @@ void Crc_Task( void )
  * \note  Non-blocking calculation requires 32-bit input data without input bit
  *        reversal, see \ref Crc_Set_TransferStart.
  *
- * \param crcConfig [out]: Pointer to store default configuration. Must not be NULL.
+ * \param crcConfig [out]: Pointer to store default configuration. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -655,7 +655,7 @@ crc_RequestState_t Crc_Set_Reset( crc_PeriphId_t crcId )
  *        otherwise \ref CRC_REQUEST_ERROR and nothing is fed.
  *
  * \param crcId   [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param data    [in]: Pointer to data. Must not be NULL.
+ * \param data    [in]: Pointer to data. Must not be CRC_NULL_PTR.
  * \param dataCnt [in]: Count of data bytes (0 - nothing is fed)
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
@@ -700,7 +700,7 @@ crc_RequestState_t Crc_Set_Data( crc_PeriphId_t crcId, const crc_DataByte_t * co
  *        may be running or failed; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId     [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param crcValue [out]: Pointer to store the CRC value. Must not be NULL.
+ * \param crcValue [out]: Pointer to store the CRC value. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -734,9 +734,9 @@ crc_RequestState_t Crc_Get_Data( crc_PeriphId_t crcId, crc_Data_t * const crcVal
  * \pre   See \ref Crc_Set_Reset, \ref Crc_Set_Data and \ref Crc_Get_Data.
  *
  * \param crcId     [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param data      [in]: Pointer to data. Must not be NULL.
+ * \param data      [in]: Pointer to data. Must not be CRC_NULL_PTR.
  * \param dataCnt   [in]: Count of data bytes
- * \param crcValue [out]: Pointer to store the CRC value. Must not be NULL.
+ * \param crcValue [out]: Pointer to store the CRC value. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -826,7 +826,7 @@ crc_RequestState_t Crc_Set_OutputDataOrder( crc_PeriphId_t crcId, crc_DataOrder_
  * \pre   Peripheral shall be initialized and active; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param dataOrder [out]: Pointer to store the data order. Must not be NULL.
+ * \param dataOrder [out]: Pointer to store the data order. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -894,7 +894,7 @@ crc_RequestState_t Crc_Set_InputDataOrder( crc_PeriphId_t crcId, crc_DataOrder_t
  * \pre   Peripheral shall be initialized and active; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param dataOrder [out]: Pointer to store the data order. Must not be NULL.
+ * \param dataOrder [out]: Pointer to store the data order. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -962,8 +962,8 @@ crc_RequestState_t Crc_Set_Polynomial( crc_PeriphId_t crcId, crc_Data_t polynomi
  * \pre   Peripheral shall be initialized and active; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId       [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param polynomial [out]: Pointer to store the polynomial. Must not be NULL.
- * \param polySize   [out]: Pointer to store the polynomial size. Must not be NULL.
+ * \param polynomial [out]: Pointer to store the polynomial. Must not be CRC_NULL_PTR.
+ * \param polySize   [out]: Pointer to store the polynomial size. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1031,7 +1031,7 @@ crc_RequestState_t Crc_Set_InitValue( crc_PeriphId_t crcId, crc_Data_t initValue
  * \pre   Peripheral shall be initialized and active; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param initValue [out]: Pointer to store the initial value. Must not be NULL.
+ * \param initValue [out]: Pointer to store the initial value. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1096,7 +1096,7 @@ crc_RequestState_t Crc_Set_InputDataSize( crc_PeriphId_t crcId, crc_InputSize_t 
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param inputSize [out]: Pointer to store the input data item size. Must not be NULL.
+ * \param inputSize [out]: Pointer to store the input data item size. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1179,7 +1179,7 @@ crc_RequestState_t Crc_Set_IndependentData( crc_PeriphId_t crcId, crc_IndepData_
  * \pre   Peripheral shall be initialized and active; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param indepData [out]: Pointer to store the value. Must not be NULL.
+ * \param indepData [out]: Pointer to store the value. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1226,7 +1226,7 @@ crc_RequestState_t Crc_Get_IndependentData( crc_PeriphId_t crcId, crc_IndepData_
  *        data shall be word aligned; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId   [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param data    [in]: Pointer to data. Must not be NULL.
+ * \param data    [in]: Pointer to data. Must not be CRC_NULL_PTR.
  * \param dataCnt [in]: Count of data bytes
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
@@ -1366,7 +1366,7 @@ crc_RequestState_t Crc_Set_TransferStop( crc_PeriphId_t crcId )
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param xferState [out]: Pointer to store the transfer state. Must not be NULL.
+ * \param xferState [out]: Pointer to store the transfer state. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1456,7 +1456,7 @@ crc_RequestState_t Crc_Set_TransferCpltInactive( crc_PeriphId_t crcId )
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param funcState [out]: Pointer to store the callback state. Must not be NULL.
+ * \param funcState [out]: Pointer to store the callback state. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1487,7 +1487,7 @@ crc_RequestState_t Crc_Get_TransferCpltState( crc_PeriphId_t crcId, crc_Function
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId    [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [in]: User callback, NULL removes the callback
+ * \param callback [in]: User callback, CRC_NULL_PTR removes the callback
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1517,7 +1517,7 @@ crc_RequestState_t Crc_Set_TransferCpltIsr( crc_PeriphId_t crcId, crc_CalcComple
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId     [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [out]: Pointer to store the callback (NULL if not configured). Must not be NULL.
+ * \param callback [out]: Pointer to store the callback (CRC_NULL_PTR if not configured). Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1606,7 +1606,7 @@ crc_RequestState_t Crc_Set_HalfTransferInactive( crc_PeriphId_t crcId )
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param funcState [out]: Pointer to store the callback state. Must not be NULL.
+ * \param funcState [out]: Pointer to store the callback state. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1637,7 +1637,7 @@ crc_RequestState_t Crc_Get_HalfTransferState( crc_PeriphId_t crcId, crc_Function
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId    [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [in]: User callback, NULL removes the callback
+ * \param callback [in]: User callback, CRC_NULL_PTR removes the callback
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1667,7 +1667,7 @@ crc_RequestState_t Crc_Set_HalfTransferIsr( crc_PeriphId_t crcId, crc_CalcComple
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId     [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [out]: Pointer to store the callback (NULL if not configured). Must not be NULL.
+ * \param callback [out]: Pointer to store the callback (CRC_NULL_PTR if not configured). Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1756,7 +1756,7 @@ crc_RequestState_t Crc_Set_TransferErrorInactive( crc_PeriphId_t crcId )
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId      [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param funcState [out]: Pointer to store the callback state. Must not be NULL.
+ * \param funcState [out]: Pointer to store the callback state. Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1787,7 +1787,7 @@ crc_RequestState_t Crc_Get_TransferErrorState( crc_PeriphId_t crcId, crc_Functio
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId    [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [in]: User callback, NULL removes the callback
+ * \param callback [in]: User callback, CRC_NULL_PTR removes the callback
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1817,7 +1817,7 @@ crc_RequestState_t Crc_Set_TransferErrorIsr( crc_PeriphId_t crcId, crc_TransferE
  * \pre   Peripheral shall be initialized; otherwise \ref CRC_REQUEST_ERROR.
  *
  * \param crcId     [in]: CRC peripheral identification, value from \ref crc_PeriphId_t
- * \param callback [out]: Pointer to store the callback (NULL if not configured). Must not be NULL.
+ * \param callback [out]: Pointer to store the callback (CRC_NULL_PTR if not configured). Must not be CRC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref CRC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref CRC_REQUEST_ERROR.
@@ -1857,11 +1857,13 @@ static crc_RequestState_t Crc_Check_Config( const crc_Config_t * const crcConfig
 
     if( CRC_NULL_PTR != crcConfig )
     {
-        if( ( CRC_PERIPH_CNT        > crcConfig->PeriphId         ) &&
-            ( CRC_DATA_ORDER_CNT    > crcConfig->InputDataOrder   ) &&
-            ( CRC_INPUT_SIZE_CNT    > crcConfig->InputDataSize    ) &&
-            ( CRC_FUNCTION_ACTIVE  >= crcConfig->DmaState         ) &&
-            ( CRC_REQUEST_OK       == Crc_Check_OutputOrder( crcConfig->OutputDataOrder ) ) )
+        const crc_RequestState_t orderState = Crc_Check_OutputOrder( crcConfig->OutputDataOrder );
+
+        if( ( CRC_PERIPH_CNT      >  crcConfig->PeriphId       ) &&
+            ( CRC_DATA_ORDER_CNT  >  crcConfig->InputDataOrder ) &&
+            ( CRC_INPUT_SIZE_CNT  >  crcConfig->InputDataSize  ) &&
+            ( CRC_FUNCTION_ACTIVE >= crcConfig->DmaState       ) &&
+            ( CRC_REQUEST_OK      == orderState                )    )
         {
             retState = Crc_Check_Polynomial( crcConfig->Polynomial, crcConfig->PolySize );
         }
@@ -2193,7 +2195,7 @@ static void Crc_Set_State( crc_PeriphId_t crcId, crc_Data_t crcValue )
  * calculated by SW and the result is loaded to the data register.
  *
  * \param crcId   [in]: CRC peripheral identification, must be valid
- * \param data    [in]: Pointer to data, must not be NULL
+ * \param data    [in]: Pointer to data, must not be CRC_NULL_PTR
  * \param dataCnt [in]: Count of data bytes, multiple of the item size
  */
 static void Crc_Set_DataItems( crc_PeriphId_t crcId, const crc_DataByte_t * const data, crc_DataCnt_t dataCnt )
