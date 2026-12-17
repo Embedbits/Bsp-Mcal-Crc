@@ -145,7 +145,7 @@ All functions return `crc_RequestState_t` (except version and task); results are
 | `InputDataSize` | `CRC_INPUT_SIZE_8BITS` / `16BITS` / `32BITS` - data item size (data register access width) |
 | `DmaState` | `CRC_FUNCTION_ACTIVE` enables non-blocking calculation |
 | `DmaPeriphId`, `DmaChannelId`, `DmaPriority` | DMA stream used for non-blocking calculation (`CRC_DMA_PERIPH_2` only - memory to memory transfer) |
-| `TransferCpltIsr`, `HalfTransferIsr`, `TransferErrorIsr` | User callbacks (can be `NULL`), activated by `Crc_Init()` if set |
+| `TransferCpltIsr`, `HalfTransferIsr`, `TransferErrorIsr` | User callbacks (can be `CRC_NULL_PTR`), activated by `Crc_Init()` if set |
 
 Invalid configuration is rejected by `Crc_Init()` **before** any register is written.
 

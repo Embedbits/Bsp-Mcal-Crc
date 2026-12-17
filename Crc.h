@@ -48,9 +48,9 @@ typedef struct
 /** \brief DMA handlers of one CRC peripheral (registered in DMA module) */
 typedef struct
 {
-    dma_IsrCallback TransferCpltIsr;  /**< Transfer complete handler */
-    dma_IsrCallback HalfTransferIsr;  /**< Half transfer handler     */
-    dma_IsrCallback ErrorIsr;         /**< Transfer error handler    */
+    dma_IsrCallback_t TransferCpltIsr;  /**< Transfer complete handler */
+    dma_IsrCallback_t HalfTransferIsr;  /**< Half transfer handler     */
+    dma_IsrCallback_t ErrorIsr;         /**< Transfer error handler    */
 }   crc_DmaIsrConfig_t;
 
 
