@@ -48,9 +48,9 @@ typedef struct
 /** \brief GPDMA handlers of one CRC peripheral (registered in GPDMA module) */
 typedef struct
 {
-    gpdma_IsrCallback    *TransferCpltIsr;  /**< Transfer complete handler */
-    gpdma_IsrCallback    *HalfTransferIsr;  /**< Half transfer handler     */
-    gpdma_IsrErrCallback *ErrorIsr;         /**< Transfer error handler    */
+    gpdma_IsrCallback_t    *TransferCpltIsr;  /**< Transfer complete handler */
+    gpdma_IsrCallback_t    *HalfTransferIsr;  /**< Half transfer handler     */
+    gpdma_IsrErrCallback_t *ErrorIsr;         /**< Transfer error handler    */
 }   crc_DmaIsrConfig_t;
 
 
