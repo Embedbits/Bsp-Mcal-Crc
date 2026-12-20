@@ -53,13 +53,13 @@ typedef struct
 typedef struct
 {
 #if defined(STM32H7RS)
-    gpdma_IsrCallback    *TransferCpltIsr;  /**< Transfer complete handler */
-    gpdma_IsrCallback    *HalfTransferIsr;  /**< Half transfer handler     */
-    gpdma_IsrErrCallback *ErrorIsr;         /**< Transfer error handler    */
+    gpdma_IsrCallback_t    *TransferCpltIsr;  /**< Transfer complete handler */
+    gpdma_IsrCallback_t    *HalfTransferIsr;  /**< Half transfer handler     */
+    gpdma_IsrErrCallback_t *ErrorIsr;         /**< Transfer error handler    */
 #else
-    dma_IsrCallback TransferCpltIsr;  /**< Transfer complete handler */
-    dma_IsrCallback HalfTransferIsr;  /**< Half transfer handler     */
-    dma_IsrCallback ErrorIsr;         /**< Transfer error handler    */
+    dma_IsrCallback_t TransferCpltIsr;  /**< Transfer complete handler */
+    dma_IsrCallback_t HalfTransferIsr;  /**< Half transfer handler     */
+    dma_IsrCallback_t ErrorIsr;         /**< Transfer error handler    */
 #endif /* STM32H7RS */
 }   crc_DmaIsrConfig_t;
 

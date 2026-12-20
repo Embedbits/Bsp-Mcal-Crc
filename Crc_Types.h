@@ -312,13 +312,13 @@ typedef struct
     /** DMA channel priority */
     crc_DmaPriority_t       DmaPriority;
 
-    /** Transfer complete user callback, can be NULL. Activated by \ref Crc_Init if set. */
+    /** Transfer complete user callback, can be CRC_NULL_PTR. Activated by \ref Crc_Init if set. */
     crc_CalcCompleteIsr_t  *TransferCpltIsr;
 
-    /** Half transfer user callback, can be NULL. Activated by \ref Crc_Init if set. */
+    /** Half transfer user callback, can be CRC_NULL_PTR. Activated by \ref Crc_Init if set. */
     crc_CalcCompleteIsr_t  *HalfTransferIsr;
 
-    /** Transfer error user callback, can be NULL. Activated by \ref Crc_Init if set. */
+    /** Transfer error user callback, can be CRC_NULL_PTR. Activated by \ref Crc_Init if set. */
     crc_TransferErrorIsr_t *TransferErrorIsr;
 }   crc_Config_t;
 
